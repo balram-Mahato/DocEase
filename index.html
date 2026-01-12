@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctor–Patient Appointment UI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Doctor–Patient Appointment System</h1>
+
+    <div class="container">
+
+        <!-- Role Selection -->
+        <div class="role-box" id="roleSelect">
+            <div class="role-card" onclick="showPatient()">
+                <h2>👤 Patient</h2>
+                <p>Book appointment & describe condition</p>
+            </div>
+
+            <div class="role-card" onclick="showDoctor()">
+                <h2>🧑‍⚕️ Doctor</h2>
+                <p>Register & manage availability</p>
+            </div>
+        </div>
+
+        <!-- Patient Form -->
+        <div class="form-box" id="patientForm">
+            <h2>Patient Details</h2>
+            <label>Name</label>
+            <input type="text" />
+            <label>Age</label>
+            <input type="number" />
+            <label>Gender</label>
+            <select>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+            <label>Mobile Number</label>
+            <input type="tel" />
+            <label>Condition Type</label>
+            <select>
+                <option>Emergency</option>
+                <option>Normal</option>
+                <option>Critical</option>
+            </select>
+            <label>Describe Illness</label>
+            <textarea rows="3"></textarea>
+            <button onclick="showHospitals()">Submit</button>
+        </div>
+
+        <!-- Doctor Form -->
+        <div class="form-box" id="doctorForm">
+            <h2>Doctor Registration</h2>
+            <label>Doctor Name</label>
+            <input type="text" />
+            <label>Qualification</label>
+            <input type="text" />
+            <label>Verified Certificate</label>
+            <input type="file" />
+            <button onclick="alert('Doctor Registered Successfully')">Submit</button>
+        </div>
+
+        <!-- Hospital List -->
+        <div class="form-box" id="hospitalSection">
+            <h2>Nearby Hospitals</h2>
+            <div class="hospital-list">
+                <div class="hospital-card">
+                    <h3>City Hospital</h3>
+                    <p>Available: 10:00 – 11:00</p>
+                    <button>Book Slot</button>
+                </div>
+                <div class="hospital-card">
+                    <h3>LifeCare Hospital</h3>
+                    <p>Available: 12:00 – 1:00</p>
+                    <button>Book Slot</button>
+                </div>
+                <div class="hospital-card">
+                    <h3>Metro Hospital</h3>
+                    <p>Available: 4:00 – 5:00</p>
+                    <button>Book Slot</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showPatient() {
+            hideAll();
+            document.getElementById('patientForm').style.display = 'block';
+        }
+
+        function showDoctor() {
+            hideAll();
+            document.getElementById('doctorForm').style.display = 'block';
+        }
+
+        function showHospitals() {
+            document.getElementById('patientForm').style.display = 'none';
+            document.getElementById('hospitalSection').style.display = 'block';
+        }
+
+        function hideAll() {
+            document.getElementById('patientForm').style.display = 'none';
+            document.getElementById('doctorForm').style.display = 'none';
+            document.getElementById('hospitalSection').style.display = 'none';
+        }
+    </script>
